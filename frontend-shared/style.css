@@ -1,0 +1,57 @@
+body {
+  font-family: -apple-system, Segoe UI, Arial, sans-serif;
+  max-width: 640px;
+  margin: 40px auto;
+  color: #1a1a1a;
+  background: #fafafa;
+}
+
+h1 {
+  font-size: 22px;
+  border-bottom: 3px solid #ffe900;
+  padding-bottom: 8px;
+}
+
+h2 {
+  font-size: 16px;
+  background: #1a1a1a;
+  color: #ffe900;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-top: 24px;
+}
+
+.product {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 6px 0;
+}
+
+button {
+  background: #1a1a1a;
+  color: #ffe900;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.section {
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  padding: 4px 12px 12px 12px;
+  margin-bottom: 16px;
+}
+
+.section-label {
+  font-size: 11px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

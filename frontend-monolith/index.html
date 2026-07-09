@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mercaloop — Frontend Monolítico</title>
+  <link rel="stylesheet" href="/frontend-shared/style.css" />
+</head>
+<body>
+  <h1>Mercaloop (Frontend Monolítico — SPA única)</h1>
+  <p style="color:#999; font-size: 13px;">
+    Catálogo, Carrito y Perfil viven en el mismo archivo <code>app.js</code>,
+    compartiendo el mismo objeto de estado en memoria.
+  </p>
+
+  <div class="section">
+    <div class="section-label">catalog</div>
+    <div id="catalog"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">cart</div>
+    <div id="cart"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">profile</div>
+    <div id="profile"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

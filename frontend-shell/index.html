@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mercaloop — Shell (Strangler Fig del Frontend)</title>
+  <link rel="stylesheet" href="/frontend-shared/style.css" />
+</head>
+<body>
+  <h1>Mercaloop (Shell — Catálogo ya extraído)</h1>
+  <p style="color:#999; font-size: 13px;">
+    Catálogo ahora se carga en runtime desde <code>/catalog-remote/catalog-remote.js</code>,
+    un script completamente aparte. Carrito y Perfil siguen siendo el código
+    viejo — ya no conocen nada de Catálogo, solo escuchan un evento.
+  </p>
+
+  <div class="section">
+    <div class="section-label">catalog — remote, cargado en runtime</div>
+    <div id="catalog-mount">
+      <p style="color:#bbb;">Cargando micro-frontend remoto…</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">cart — legacy, sin cambios</div>
+    <div id="cart"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">profile — legacy, sin cambios</div>
+    <div id="profile"></div>
+  </div>
+
+  <script src="legacy.js"></script>
+  <script>
+    // Carga remota dinámica (Runtime Integration): el shell inyecta el
+    // script del micro-frontend en tiempo de ejecución, no en build time.
+    const remoteScript = document.createElement("script");
+    remoteScript.src = "/catalog-remote/catalog-remote.js";
+    document.body.appendChild(remoteScript);
+  </script>
+</body>
+</html>

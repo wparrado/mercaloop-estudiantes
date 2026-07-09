@@ -1,0 +1,33 @@
+{
+  "name": "Mercaloop Monolith - Diplomado Arquitectura",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "pip install --break-system-packages -r requirements.txt",
+  "postStartCommand": "echo 'Listo. Ejecuta: uvicorn app.main:app --reload --host 0.0.0.0 --port 8000'",
+  "forwardPorts": [8000, 8001, 9000, 8080],
+  "portsAttributes": {
+    "8000": {
+      "label": "Mercaloop Monolito (viejo)",
+      "onAutoForward": "notify"
+    },
+    "8001": {
+      "label": "Catalog Service (nuevo, Sesion 3)",
+      "onAutoForward": "notify"
+    },
+    "9000": {
+      "label": "Gateway (Strangler Fig backend)",
+      "onAutoForward": "notify"
+    },
+    "8080": {
+      "label": "Frontend estatico (Strangler Fig UI, Sesion 4)",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  }
+}
