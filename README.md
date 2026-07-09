@@ -122,7 +122,10 @@ Este repo ahora también incluye:
 - `frontend-shell/` — el host nuevo: Carrito y Perfil quedaron como código "legacy" (`legacy.js`), y Catálogo se carga en runtime desde otro lugar.
 - `catalog-remote/` — el micro-frontend de Catálogo, extraído, independiente, que solo se comunica por eventos del DOM.
 
-### Arrancar (una sola terminal, sirve todo el repo como estático)
+### Arrancar
+
+En Codespaces el servidor estático (puerto 8080) ya arranca solo al crear/abrir
+el Codespace. Si necesitas reiniciarlo o estás en local, corre:
 
 ```bash
 python3 -m http.server 8080
