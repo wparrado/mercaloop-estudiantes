@@ -7,7 +7,7 @@
     }
   },
   "postCreateCommand": "pip install --break-system-packages -r requirements.txt",
-  "postStartCommand": "(nohup python3 -m http.server 8080 > /tmp/frontend.log 2>&1 &) && echo 'Frontend estatico ya corriendo en el puerto 8080. Backend: ejecuta uvicorn app.main:app --reload --host 0.0.0.0 --port 8000'",
+  "postStartCommand": "setsid nohup python3 -m http.server 8080 < /dev/null > /tmp/frontend.log 2>&1 & disown; echo 'Frontend estatico ya corriendo en el puerto 8080. Backend: ejecuta uvicorn app.main:app --reload --host 0.0.0.0 --port 8000'",
   "forwardPorts": [8000, 8001, 9000, 8080],
   "portsAttributes": {
     "8000": {
