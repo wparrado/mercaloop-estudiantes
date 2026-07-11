@@ -1,6 +1,18 @@
+# docker-compose.yml
+#
+# UN SOLO COMANDO levanta TODA la solución Mercaloop (back + front):
+#
+#     docker compose up --build
+#
+# Funciona igual en local y en Codespaces. Los 4 servicios corren dentro de
+# un mismo contenedor (ver docker/start-all.sh) y se publican en estos
+# puertos del host:
 services:
   mercaloop:
     build: .
+    container_name: mercaloop-full
     ports:
-      - "8000:8000"
-    container_name: mercaloop-monolith
+      - "8000:8000"   # Monolito (viejo)
+      - "8001:8001"   # Catalog Service (Sesion 3)
+      - "9000:9000"   # Gateway (Strangler Fig backend)
+      - "8080:8080"   # Frontend estatico (Strangler Fig UI, Sesion 4)

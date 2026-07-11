@@ -4,11 +4,13 @@
   "features": {
     "ghcr.io/devcontainers/features/sshd:1": {
       "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest"
     }
   },
   "postCreateCommand": "pip install --break-system-packages -r requirements.txt",
-  "postStartCommand": "bash ${containerWorkspaceFolder}/.devcontainer/start-frontend.sh",
-  "postAttachCommand": "bash ${containerWorkspaceFolder}/.devcontainer/start-frontend.sh",
+  "postStartCommand": "bash -lc 'echo \"Para levantar TODA la solucion (back + front) con un solo comando: docker compose up --build\"'",
   "forwardPorts": [8000, 8001, 9000, 8080],
   "portsAttributes": {
     "8000": {
