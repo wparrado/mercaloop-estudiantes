@@ -6,7 +6,8 @@
       "version": "latest"
     },
     "ghcr.io/devcontainers/features/docker-in-docker:2": {
-      "version": "latest"
+      "version": "latest",
+      "moby": false
     }
   },
   "postCreateCommand": "pip install --break-system-packages -r requirements.txt",
